@@ -53,22 +53,18 @@ def assertReads[T](inputs: List[T]) { equals: (T, T) => Bool } { program: () => 
   }
 }
 
-def assertDoRaise[E] {block: () => Unit / Exception[E]} = {
+def assertDoRaise[E] {block: () => Unit / throw[E]} = {
   try {
     block()
     assertTrue(false, "Expected exception was not raised")
-  } with Exception[E] {
-    def raise(e: E, msg: String) = {
-    }
+  } with throw[E] { e =>
   }
 }
-def assertDoNotRaise[E] {block: () => Unit / Exception[E]} = {
+def assertDoNotRaise[E] {block: () => Unit / throw[E]} = {
   try {
     block()
-  } with Exception[E] {
-    def raise(e: E, msg: String) = {
-      assertTrue(false, "Expected exception not to raise but was raised: " ++ msg)
-    }
+  } with throw[E] { e =>
+    assertTrue(false, "Expected exception not to raise but was raised: " ++ show(e))
   }
 }
 

@@ -42,7 +42,7 @@ def logToConsolePull() {body: () => Unit / next[Event]}: Unit / next[Event] = {
 }
 
 /// An AnomalyDetection handler that logs all events to a CSV file
-def logToFileCsv(filePath: String) {body: () => Unit / emit[Event]}: Unit / Exception[IOError] = {
+def logToFileCsv(filePath: String) {body: () => Unit / emit[Event]}: Unit / throw[IOError] = {
   var buffer: List[CsvRow] = [["timestamp", "value"]]
   var first = true
   val maxBufferSize = 1000
@@ -69,7 +69,7 @@ def logToFileCsv(filePath: String) {body: () => Unit / emit[Event]}: Unit / Exce
 }
 
 /// An AnomalyDetection handler that logs all events to a CSV file
-def logToFileCsvRethrow(filePath: String) {body: () => Unit / emit[Event]}: Unit / { emit[Event], Exception[IOError] } = {
+def logToFileCsvRethrow(filePath: String) {body: () => Unit / emit[Event]}: Unit / { emit[Event], throw[IOError] } = {
   var buffer: List[CsvRow] = [["timestamp", "value"]]
   var first = true
   val maxBufferSize = 1000
@@ -96,7 +96,7 @@ def logToFileCsvRethrow(filePath: String) {body: () => Unit / emit[Event]}: Unit
   }
 }
 
-def logToFileCsvPull(filePath: String) {body: () => Unit / next[Event]}: Unit / { next[Event], Exception[IOError] } = {
+def logToFileCsvPull(filePath: String) {body: () => Unit / next[Event]}: Unit / { next[Event], throw[IOError] } = {
     var buffer: List[CsvRow] = [["timestamp", "value"]]
     var first = true
     val maxBufferSize = 1000

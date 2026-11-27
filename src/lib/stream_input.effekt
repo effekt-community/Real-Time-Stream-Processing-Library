@@ -41,7 +41,7 @@ def pullStreamLimiter(maxEvents: Int) {body: () => Unit / { next[Event] } }: Uni
   }
 }
 
-def csvFeed(path: String, columnNameValue: String, delayMs: Int): Unit / { emit[Event], Exception[IOError], Exception[WrongFormat] } = {
+def csvFeed(path: String, columnNameValue: String, delayMs: Int): Unit / { emit[Event], throw[IOError], throw[WrongFormat] } = {
   readFileUTF8(path) {
     returning::peeking[Char, Unit] {
       try {
@@ -57,7 +57,7 @@ def csvFeed(path: String, columnNameValue: String, delayMs: Int): Unit / { emit[
   }
 }
 
-def csvFeed(path: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int): Unit / { emit[Event], Exception[IOError], Exception[WrongFormat], fail } = {
+def csvFeed(path: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int): Unit / { emit[Event], throw[IOError], throw[WrongFormat], fail } = {
   with on[MissingValue].panic() // should never happen
   readFileUTF8(path) {
     returning::peeking[Char, Unit] {
@@ -75,7 +75,7 @@ def csvFeed(path: String, columnNameValue: String, columnNameTimestamp: String, 
   }
 }
 
-def csvFeedStr(csvStr: String, columnName: String, delayMs: Int): Unit / { emit[Event], Exception[WrongFormat] } = {
+def csvFeedStr(csvStr: String, columnName: String, delayMs: Int): Unit / { emit[Event], throw[WrongFormat] } = {
   feed(csvStr) {
     returning::peeking[Char, Unit] {
       try {
@@ -91,7 +91,7 @@ def csvFeedStr(csvStr: String, columnName: String, delayMs: Int): Unit / { emit[
   }
 }
 
-def csvFeedStr(csvStr: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int): Unit / { emit[Event], Exception[WrongFormat], fail } = {
+def csvFeedStr(csvStr: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int): Unit / { emit[Event], throw[WrongFormat], fail } = {
   with on[MissingValue].panic() // should never happen
   feed(csvStr) {
     returning::peeking[Char, Unit] {
@@ -109,19 +109,19 @@ def csvFeedStr(csvStr: String, columnNameValue: String, columnNameTimestamp: Str
   }
 }
 
-def csvFeedPull(path: String, columnNameValue: String, delayMs: Int) {body: () => Unit / { next[Event], Exception[IOError], Exception[WrongFormat] } }: Unit / { Exception[IOError], Exception[WrongFormat] } = {
+def csvFeedPull(path: String, columnNameValue: String, delayMs: Int) {body: () => Unit / { next[Event], throw[IOError], throw[WrongFormat] } }: Unit / { throw[IOError], throw[WrongFormat] } = {
   pushToPullStream[Event]() { csvFeed(path, columnNameValue, delayMs) } { body() }
 }
 
-def csvFeedPull(path: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int) {body: () => Unit / { next[Event], Exception[IOError], Exception[WrongFormat], fail } }: Unit / { Exception[IOError], Exception[WrongFormat], fail } = {
+def csvFeedPull(path: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int) {body: () => Unit / { next[Event], throw[IOError], throw[WrongFormat], fail } }: Unit / { throw[IOError], throw[WrongFormat], fail } = {
   pushToPullStream[Event]() { csvFeed(path, columnNameValue, columnNameTimestamp, delayMs) } { body() }
 }
 
-def csvFeedStrPull(csvStr: String, columnNameValue: String, delayMs: Int) {body: () => Unit / { next[Event], Exception[WrongFormat] } }: Unit / { Exception[WrongFormat] } = {
+def csvFeedStrPull(csvStr: String, columnNameValue: String, delayMs: Int) {body: () => Unit / { next[Event], throw[WrongFormat] } }: Unit / { throw[WrongFormat] } = {
   pushToPullStream[Event]() { csvFeedStr(csvStr, columnNameValue, delayMs) } { body() }
 }
 
-def csvFeedStrPull(csvStr: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int) {body: () => Unit / { next[Event], Exception[WrongFormat], fail } }: Unit / { Exception[WrongFormat], fail } = {
+def csvFeedStrPull(csvStr: String, columnNameValue: String, columnNameTimestamp: String, delayMs: Int) {body: () => Unit / { next[Event], throw[WrongFormat], fail } }: Unit / { throw[WrongFormat], fail } = {
   pushToPullStream[Event]() { csvFeedStr(csvStr, columnNameValue, columnNameTimestamp, delayMs) } { body() }
 }
 

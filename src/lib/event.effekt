@@ -24,7 +24,7 @@ def toEvent(value: Int, timestamp: Int): Event = {
   Event(timestamp, value.toDouble)
 }
 
-def toEvent(value: String): Event / Exception[WrongFormat] = {
+def toEvent(value: String): Event / throw[WrongFormat] = {
   Event(currentTimestampMillis(), value.toDouble)
 }
 

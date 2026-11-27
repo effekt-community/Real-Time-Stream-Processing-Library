@@ -79,7 +79,7 @@ def logToConsoleRethrow() {body: () => Unit / AnomalyDetection}: Unit / AnomalyD
 }
 
 /// An AnomalyDetection handler that logs all events to a CSV file
-def logToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / Exception[IOError] = {
+def logToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / throw[IOError] = {
   var buffer: List[CsvRow] = [["timestamp", "value", "isAnomaly", "anomalyScore"]]
   var first = true
   val maxBufferSize = 1000
@@ -126,7 +126,7 @@ def logToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit /
 }
 
 /// An AnomalyDetection handler that logs all events to a CSV file and rethrows them to the caller
-def logToFileCsvRethrow(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / { AnomalyDetection, Exception[IOError] } = {
+def logToFileCsvRethrow(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / { AnomalyDetection, throw[IOError] } = {
   var buffer: List[CsvRow] = [["timestamp", "value", "isAnomaly", "anomalyScore"]]
   var first = true
   val maxBufferSize = 1000
@@ -175,7 +175,7 @@ def logToFileCsvRethrow(filePath: String) {body: () => Unit / AnomalyDetection}:
 }
 
 /// An AnomalyDetection handler that logs only anomalies to a CSV file
-def logAnomaliesToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / Exception[IOError] = {
+def logAnomaliesToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / throw[IOError] = {
   var buffer: List[CsvRow] = [["timestamp", "value", "isAnomaly", "anomalyScore"]]
   var first = true
   val maxBufferSize = 1000
@@ -209,7 +209,7 @@ def logAnomaliesToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection
 }
 
 /// An AnomalyDetection handler that logs only anomalies to a CSV file and rethrows them to the caller
-def logAnomaliesToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / { AnomalyDetection, Exception[IOError] } = {
+def logAnomaliesToFileCsv(filePath: String) {body: () => Unit / AnomalyDetection}: Unit / { AnomalyDetection, throw[IOError] } = {
   var buffer: List[CsvRow] = [["timestamp", "value", "isAnomaly", "anomalyScore"]]
   var first = true
   val maxBufferSize = 1000
@@ -313,7 +313,7 @@ namespace examples {
 }
 
 namespace internal {
-  def saveCsvRows(rows: List[CsvRow], filePath: String, first: Bool): Unit / Exception[IOError] = {
+  def saveCsvRows(rows: List[CsvRow], filePath: String, first: Bool): Unit / throw[IOError] = {
     val line: String = collectList[String] {
       encodeCsv {
         unbuild(rows)

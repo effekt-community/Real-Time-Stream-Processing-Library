@@ -11,10 +11,10 @@ extern def isNaN(d: Double) at {}: Bool =
   js "Number.isNaN(${d})"
 
 /// Parse string to double, raising WrongFormat exception if parsing fails
-def toDouble(s: String) at {}: Double / Exception[WrongFormat] =
+def toDouble(s: String) at {}: Double / throw[WrongFormat] =
   val d = toDoubleUnsafe(s)
   if (isNaN(d)) {
-    do raise(WrongFormat(), "Cannot convert string '" ++ s ++ "' to Double")
+    do throw(WrongFormat("Cannot convert string '" ++ s ++ "' to Double"))
   } else {
     d
   }
