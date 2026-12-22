@@ -50,13 +50,12 @@ def collectString{ body: => Unit / { emit[Char] } }: String = {
 }
 
 def contains[T](lst: List[T], v: T) {comp: (T, T) => Bool}: Bool = {
-  var found = false
-  lst.foreach { x =>
-    if (comp(x, v)) {
-      found = true
+  catch {
+    lst.foreach { x =>
+      if (comp(x, v)) do throw(true)
     }
+    false
   }
-  return found
 }
 
 /*

@@ -213,8 +213,7 @@ namespace examples {
 
 namespace internal {
   def generateNormalDistributedValue(mu: Double, sigma: Double): Double = {
-    var z = 0.0
-    loop { {l} =>
+    val z = returning::loop {
       val u1 = random()
       val u2 = random()
       val v1 = 2.0 * u1 - 1.0
@@ -222,8 +221,7 @@ namespace internal {
       val w = v1 * v1 + v2 * v2
       if (w < 1.0) {
         val y = sqrt((-2.0 * log(w)) / w)
-        z = v1 * y
-        l.break()
+        do throw(v1 * y)
       }
     }
     return mu + z * sigma
